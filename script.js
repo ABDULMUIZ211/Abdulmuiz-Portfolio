@@ -152,3 +152,106 @@ loadMore.addEventListener("click", () => {
 });
 
 renderProjects();
+
+/* STEP 5D: PUBLICATIONS AND READING TIME */
+
+const noteList = document.getElementById("noteList");
+const reader = document.getElementById("reader");
+const readerTitle = document.getElementById("readerTitle");
+const readerMeta = document.getElementById("readerMeta");
+const readerBody = document.getElementById("readerBody");
+const closeReader = document.getElementById("closeReader");
+
+function readingTime(note) {
+    const words = note.body.join(" ").split(/\s+/).length;
+
+    return Math.max(1, Math.ceil(words / 200));
+}
+
+function formatDate(iso) {
+    const opts = {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+        timeZone: "UTC"
+    };
+
+    return new Date(iso).toLocaleDateString("en-US", opts);
+}
+
+function metaText(n) {
+    const mins = readingTime(n) + " min read";
+
+    return formatDate(n.date) + " | " + mins;
+}
+
+function renderNotes() {
+    notes.forEach((n, index) => {
+        const li = document.createElement("li");
+
+        li.innerHTML = `
+            <button class="note-btn" data-index="${index}">
+                <span class="note-title"></span>
+                <span class="note-meta"></span>
+            </button>
+        `;
+
+        li.querySelector(".note-title").textContent = n.title;
+
+        const meta = li.querySelector(".note-meta");
+        meta.textContent = metaText(n);
+
+        noteList.appendChild(li);
+    });
+}
+
+function openNote(index) {
+    const n = notes[index];
+
+    readerTitle.textContent = n.title;
+    readerMeta.textContent = metaText(n);
+
+    readerBody.innerHTML = "";
+
+    n.body.forEach(text => {
+        const p = document.createElement("p");
+
+        p.textContent = text;
+        readerBody.appendChild(p);
+    });
+
+    reader.classList.remove("hidden");
+    document.body.classList.add("reading");
+
+    closeReader.focus();
+}
+
+function closeNote() {
+    reader.classList.add("hidden");
+    document.body.classList.remove("reading");
+}
+
+noteList.addEventListener("click", (e) => {
+    const btn = e.target.closest(".note-btn");
+
+    if (btn) {
+        openNote(Number(btn.dataset.index));
+    }
+});
+
+closeReader.addEventListener("click", closeNote);
+
+reader.addEventListener("click", (e) => {
+    if (e.target === reader) {
+        closeNote();
+    }
+});
+
+document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+        closeNote();
+    }
+});
+
+/* Temporary startup call for testing */
+renderNotes();
