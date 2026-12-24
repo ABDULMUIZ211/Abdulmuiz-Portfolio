@@ -302,3 +302,9 @@ async function loadRepos() {
         repoMsg.textContent = "Could not reach GitHub.";
     }
 }
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+renderProjects();
+renderNotes();
+loadRepos();
