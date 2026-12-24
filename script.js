@@ -253,5 +253,3 @@ document.addEventListener("keydown", (e) => {
     }
 });
 
-/* Temporary startup call for testing */
-renderNotes();
