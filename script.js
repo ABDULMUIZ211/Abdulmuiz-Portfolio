@@ -253,3 +253,52 @@ document.addEventListener("keydown", (e) => {
     }
 });
 
+/* STEP 5E: LATEST FROM GITHUB */
+
+const repoList = document.getElementById("repoList");
+const repoMsg = document.getElementById("repoMsg");
+
+async function loadRepos() {
+    const url =
+        "https://api.github.com/users/" +
+        GITHUB_USER +
+        "/repos?sort=updated&per_page=5";
+
+    try {
+        const res = await fetch(url);
+
+        if (!res.ok) {
+            throw new Error("GitHub " + res.status);
+        }
+
+        const repos = await res.json();
+
+        if (repos.length === 0) {
+            repoMsg.textContent = "No public projects yet.";
+            return;
+        }
+
+        repoMsg.textContent = "";
+
+        repos.forEach(r => {
+            const li = document.createElement("li");
+            const link = document.createElement("a");
+
+            link.href = r.html_url;
+            link.textContent = r.name;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+
+            const date = document.createElement("span");
+
+            date.className = "meta";
+            date.textContent = formatDate(r.updated_at);
+
+            li.append(link, date);
+            repoList.appendChild(li);
+        });
+
+    } catch (error) {
+        repoMsg.textContent = "Could not reach GitHub.";
+    }
+}
