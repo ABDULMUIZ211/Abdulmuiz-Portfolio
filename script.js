@@ -1,6 +1,8 @@
+/* =========================================
+   STEP 5A: PORTFOLIO CONTENT
+========================================= */
 
-/* STEP 5A: YOUR CONTENT */
-
+// Replace these with your actual GitHub details.
 const SITE = "https://abdulmuiz211.github.io/";
 const REPOS = "https://github.com/abdulmuiz211/";
 const GITHUB_USER = "abdulmuiz211";
@@ -8,41 +10,38 @@ const GITHUB_USER = "abdulmuiz211";
 const projects = [
     {
         title: "Weather App",
-        description: "Search any city for live weather.",
+        description: "Search any city for live weather information.",
         tags: ["API"],
         live: SITE + "html-weather-app/",
         github: REPOS + "html-weather-app"
     },
-
     {
         title: "Quiz App",
         description: "Test your knowledge with interactive quizzes.",
         tags: ["Game"],
-        live: "YOUR_QUIZ_LIVE_LINK",
-        github: "YOUR_QUIZ_GITHUB_LINK"
+        live: "",
+        github: ""
     },
-
     {
         title: "To-Do App",
         description: "Organise your daily tasks and stay productive.",
         tags: ["Productivity"],
-        live: "YOUR_TODO_LIVE_LINK",
-        github: "YOUR_TODO_GITHUB_LINK"
+        live: "https://html-to-do-app.vercel.app/",
+        github: ""
     }
 ];
 
 const notes = [
     {
-        title: "How localStorage works",
+        title: "How localStorage Works",
         date: "2026-11-14",
         body: [
-            "localStorage allows websites to save information in your browser.",
-            "I used it in my To-Do App to keep tasks available after refreshing."
+            "localStorage allows websites to save information inside your browser.",
+            "I used it in my To-Do App to keep tasks available even after refreshing the page."
         ]
     },
-
     {
-        title: "My journey into web development",
+        title: "My Journey Into Web Development",
         date: "2026-12-20",
         body: [
             "I started learning how to build websites using HTML, CSS and JavaScript.",
@@ -52,76 +51,120 @@ const notes = [
 ];
 
 
+/* =========================================
+   STEP 5B: INTRODUCTION SPLASH
+========================================= */
 
 const splash = document.getElementById("splash");
+
 function closeSplash() {
     document.body.classList.remove("splash-on");
 
-    sessionStorage.setItem("seensplash", "yes");
+    try {
+        sessionStorage.setItem("seenSplash", "yes");
+    } catch (error) {
+        console.warn("Session storage unavailable:", error);
+    }
 
-    splash.classList.add("leaving");
+    if (splash) {
+        splash.classList.add("leaving");
 
-    setTimeout(() => splash.remove(), 600);
+        setTimeout(() => {
+            splash.remove();
+        }, 600);
+    }
 }
 
-if (sessionStorage.getItem("seensplash")) {
-    document.body.classList.remove("splash-on");
-    splash.remove();
-} else {
-    setTimeout( closeSplash, 1000);
-    
+if (splash) {
+    let splashSeen = false;
+
+    try {
+        splashSeen = sessionStorage.getItem("seenSplash") === "yes";
+    } catch (error) {
+        console.warn("Session storage unavailable:", error);
     }
 
-    const projeectGrid = document.getElementById("projectGrid");
-    
-    const tabs = document.getElementById("tabs");
-    
-    const loadmore = document.getElementById("loadmore");
+    if (splashSeen) {
+        document.body.classList.remove("splash-on");
+        splash.remove();
+    } else {
+        setTimeout(closeSplash, 4000);
+    }
+} else {
+    document.body.classList.remove("splash-on");
+}
 
-    const PAGE_SIZE = 2;
 
-    let activefilter = "all";
-    let shown = PAGE_SIZE;
+/* =========================================
+   STEP 5C: PROJECTS AND FILTERS
+========================================= */
 
-    function tagsHtml(tags) {
-        return tags
+const projectGrid = document.getElementById("projectGrid");
+const tabs = document.getElementById("tabs");
+const loadMore = document.getElementById("loadMore");
+
+const PAGE_SIZE = 2;
+
+let activeFilter = "All";
+let shown = PAGE_SIZE;
+
+function tagsHtml(tags) {
+    return tags
         .map(tag => `<span class="tag">${tag}</span>`)
         .join("");
+}
+
+function renderProjects() {
+    if (!projectGrid || !loadMore) {
+        console.warn("Project HTML elements are missing.");
+        return;
     }
 
-    function renderProjects() {
-        const  list = projects
-        .filter(p => activeFilter === "ALL" || p.tags.includes(activeFilter)
+    const list = projects.filter(project =>
+        activeFilter === "All" ||
+        project.tags.includes(activeFilter)
     );
 
-    projeectGrid.innerHTML = "";
+    projectGrid.innerHTML = "";
 
-    list.slice(0, shown).forEach(p => {
+    list.slice(0, shown).forEach(project => {
         const card = document.createElement("article");
-         
-        card.className = "card";    
+
+        card.className = "card";
 
         card.innerHTML = `
-        <h3></h3>
-        <p></p>
+            <h3></h3>
 
-        <div>${tagsHtml(p.tags)}</div>
+            <p></p>
 
-        <div class="card-links">
-                <a href="${p.live}" target="_blank"
-                    rel="noopener noreferrer">
-                    Live
-                </a>
+            <div>
+                ${tagsHtml(project.tags)}
+            </div>
 
-                <a href="${p.github}" target="_blank"
-                    rel="noopener noreferrer">
-                    GitHub
-                </a>
+            <div class="card-links">
+                ${project.live
+                    ? `<a href="${project.live}"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        Live
+                    </a>`
+                    : ""}
+
+                ${project.github
+                    ? `<a href="${project.github}"
+                        target="_blank"
+                        rel="noopener noreferrer">
+                        GitHub
+                    </a>`
+                    : ""}
             </div>
         `;
 
-        card.querySelector("h3").textContent = p.title;
-        card.querySelector("p").textContent = p.description;
+        card.querySelector("h3").textContent =
+            project.title;
+
+        card.querySelector("p").textContent =
+            project.description;
 
         projectGrid.appendChild(card);
     });
@@ -131,29 +174,37 @@ if (sessionStorage.getItem("seensplash")) {
     loadMore.classList.toggle("hidden", hide);
 }
 
-tabs.addEventListener("click", (e) => {
-    const btn = e.target.closest(".tab");
+if (tabs) {
+    tabs.addEventListener("click", event => {
+        const button = event.target.closest(".tab");
 
-    if (!btn) return;
+        if (!button) return;
 
-    activeFilter = btn.dataset.filter;
-    shown = PAGE_SIZE;
+        activeFilter = button.dataset.filter;
+        shown = PAGE_SIZE;
 
-    tabs.querySelectorAll(".tab").forEach(t => {
-        t.classList.toggle("active", t === btn);
+        tabs.querySelectorAll(".tab").forEach(tab => {
+            tab.classList.toggle(
+                "active",
+                tab === button
+            );
+        });
+
+        renderProjects();
     });
+}
 
-    renderProjects();
-});
+if (loadMore) {
+    loadMore.addEventListener("click", () => {
+        shown += PAGE_SIZE;
+        renderProjects();
+    });
+}
 
-loadMore.addEventListener("click", () => {
-    shown += PAGE_SIZE;
-    renderProjects();
-});
 
-renderProjects();
-
-/* STEP 5D: PUBLICATIONS AND READING TIME */
+/* =========================================
+   STEP 5D: PUBLICATIONS AND READING TIME
+========================================= */
 
 const noteList = document.getElementById("noteList");
 const reader = document.getElementById("reader");
@@ -163,148 +214,233 @@ const readerBody = document.getElementById("readerBody");
 const closeReader = document.getElementById("closeReader");
 
 function readingTime(note) {
-    const words = note.body.join(" ").split(/\s+/).length;
+    const words = note.body
+        .join(" ")
+        .trim()
+        .split(/\s+/)
+        .filter(Boolean)
+        .length;
 
     return Math.max(1, Math.ceil(words / 200));
 }
 
 function formatDate(iso) {
-    const opts = {
+    const options = {
         month: "short",
         day: "numeric",
         year: "numeric",
         timeZone: "UTC"
     };
 
-    return new Date(iso).toLocaleDateString("en-US", opts);
+    return new Date(iso)
+        .toLocaleDateString("en-US", options);
 }
 
-function metaText(n) {
-    const mins = readingTime(n) + " min read";
+function metaText(note) {
+    const minutes = readingTime(note);
 
-    return formatDate(n.date) + " | " + mins;
+    return formatDate(note.date) +
+        " | " +
+        minutes +
+        " min read";
 }
 
 function renderNotes() {
-    notes.forEach((n, index) => {
+    if (!noteList) {
+        console.warn("Publication list is missing.");
+        return;
+    }
+
+    noteList.innerHTML = "";
+
+    notes.forEach((note, index) => {
         const li = document.createElement("li");
 
         li.innerHTML = `
-            <button class="note-btn" data-index="${index}">
+            <button class="note-btn"
+                data-index="${index}">
+
                 <span class="note-title"></span>
+
                 <span class="note-meta"></span>
+
             </button>
         `;
 
-        li.querySelector(".note-title").textContent = n.title;
+        li.querySelector(".note-title").textContent =
+            note.title;
 
-        const meta = li.querySelector(".note-meta");
-        meta.textContent = metaText(n);
+        li.querySelector(".note-meta").textContent =
+            metaText(note);
 
         noteList.appendChild(li);
     });
 }
 
 function openNote(index) {
-    const n = notes[index];
+    if (
+        !reader ||
+        !readerTitle ||
+        !readerMeta ||
+        !readerBody ||
+        !closeReader
+    ) {
+        console.warn("Article reader elements are missing.");
+        return;
+    }
 
-    readerTitle.textContent = n.title;
-    readerMeta.textContent = metaText(n);
+    const note = notes[index];
+
+    if (!note) return;
+
+    readerTitle.textContent = note.title;
+
+    readerMeta.textContent = metaText(note);
 
     readerBody.innerHTML = "";
 
-    n.body.forEach(text => {
+    note.body.forEach(paragraph => {
         const p = document.createElement("p");
 
-        p.textContent = text;
+        p.textContent = paragraph;
+
         readerBody.appendChild(p);
     });
 
     reader.classList.remove("hidden");
+
     document.body.classList.add("reading");
 
     closeReader.focus();
 }
 
 function closeNote() {
+    if (!reader) return;
+
     reader.classList.add("hidden");
+
     document.body.classList.remove("reading");
 }
 
-noteList.addEventListener("click", (e) => {
-    const btn = e.target.closest(".note-btn");
+if (noteList) {
+    noteList.addEventListener("click", event => {
+        const button = event.target.closest(".note-btn");
 
-    if (btn) {
-        openNote(Number(btn.dataset.index));
-    }
-});
+        if (!button) return;
 
-closeReader.addEventListener("click", closeNote);
+        openNote(Number(button.dataset.index));
+    });
+}
 
-reader.addEventListener("click", (e) => {
-    if (e.target === reader) {
+if (closeReader) {
+    closeReader.addEventListener("click", closeNote);
+}
+
+if (reader) {
+    reader.addEventListener("click", event => {
+        if (event.target === reader) {
+            closeNote();
+        }
+    });
+}
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
         closeNote();
     }
 });
 
-document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-        closeNote();
-    }
-});
 
-/* STEP 5E: LATEST FROM GITHUB */
+/* =========================================
+   STEP 5E: LATEST FROM GITHUB
+========================================= */
 
 const repoList = document.getElementById("repoList");
 const repoMsg = document.getElementById("repoMsg");
 
 async function loadRepos() {
+    if (!repoList || !repoMsg) {
+        console.warn("GitHub section elements are missing.");
+        return;
+    }
+
     const url =
         "https://api.github.com/users/" +
         GITHUB_USER +
         "/repos?sort=updated&per_page=5";
 
-    try {
-        const res = await fetch(url);
+    repoList.innerHTML = "";
 
-        if (!res.ok) {
-            throw new Error("GitHub " + res.status);
+    repoMsg.textContent = "Loading...";
+
+    try {
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error(
+                "GitHub " + response.status
+            );
         }
 
-        const repos = await res.json();
+        const repos = await response.json();
 
         if (repos.length === 0) {
-            repoMsg.textContent = "No public projects yet.";
+            repoMsg.textContent =
+                "No public projects yet.";
+
             return;
         }
 
         repoMsg.textContent = "";
 
-        repos.forEach(r => {
+        repos.forEach(repo => {
             const li = document.createElement("li");
-            const link = document.createElement("a");
 
-            link.href = r.html_url;
-            link.textContent = r.name;
-            link.target = "_blank";
-            link.rel = "noopener noreferrer";
+            const link = document.createElement("a");
 
             const date = document.createElement("span");
 
+            link.href = repo.html_url;
+
+            link.textContent = repo.name;
+
+            link.target = "_blank";
+
+            link.rel = "noopener noreferrer";
+
             date.className = "meta";
-            date.textContent = formatDate(r.updated_at);
+
+            date.textContent =
+                formatDate(repo.updated_at);
 
             li.append(link, date);
+
             repoList.appendChild(li);
         });
 
     } catch (error) {
-        repoMsg.textContent = "Could not reach GitHub.";
+        console.error("GitHub error:", error);
+
+        repoMsg.textContent =
+            "Could not reach GitHub.";
     }
 }
 
-document.getElementById("year").textContent =
-  new Date().getFullYear();
+
+/* =========================================
+   STEP 5F: FOOTER YEAR AND STARTUP
+========================================= */
+
+const year = document.getElementById("year");
+
+if (year) {
+    year.textContent = new Date().getFullYear();
+} else {
+    console.warn("Footer year element is missing.");
+}
+
 renderProjects();
+
 renderNotes();
+
 loadRepos();

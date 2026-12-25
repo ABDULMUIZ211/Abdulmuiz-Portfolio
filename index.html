@@ -1,256 +1,722 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
+    <!-- ===================================
+         WEBSITE SETTINGS
+    ==================================== -->
+
     <meta charset="UTF-8">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-          <link rel="icon" type="image/png" href="images/favicon.png">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
 
     <title>Abdulmuiz | Frontend Web Developer</title>
 
-    <meta name="description"
-          content="Abdulmuiz, a frontend web developer building websites and applications with HTML, CSS and JavaScript.">
+    <meta
+        name="description"
+        content="Abdulmuiz, a frontend web developer building websites and applications with HTML, CSS and JavaScript."
+    >
 
-    <meta name="theme-color" content="#262624">
+    <meta
+        name="theme-color"
+        content="#09090b"
+    >
 
-    <meta property="og:title"
-          content="Abdulmuiz | Frontend Web Developer">
+    <!-- ===================================
+         SOCIAL MEDIA PREVIEW
+    ==================================== -->
 
-    <meta property="og:description"
-          content="Explore projects built with HTML, CSS and JavaScript.">
+    <meta
+        property="og:title"
+        content="Abdulmuiz | Frontend Web Developer"
+    >
 
-    <meta property="og:type" content="website">
+    <meta
+        property="og:description"
+        content="Explore projects built with HTML, CSS and JavaScript."
+    >
 
-    <meta name="twitter:card" content="summary">
+    <meta
+        property="og:type"
+        content="website"
+    >
 
-    <link rel="stylesheet" href="style.css">
+    <meta
+        name="twitter:card"
+        content="summary"
+    >
+
+    <!-- ===================================
+         FAVICON
+    ==================================== -->
+
+    <link
+        rel="icon"
+        type="image/png"
+        href="images/favicon.png"
+    >
+
+    <!-- ===================================
+         STYLESHEET
+    ==================================== -->
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
 </head>
+
 
 <body class="splash-on">
 
+
+    <!-- ===================================
+         01. INTRODUCTION SPLASH
+    ==================================== -->
+
     <div id="splash" class="splash">
 
-        <img 
-        class="avatar"
-        src="images/profile.png"
-         alt="potrait of Abdulmuiz" 
+        <img
+            class="avatar"
+            src="images/profile.png"
+            alt="Portrait of Abdulmuiz"
         >
-         
-         <p class="greet">Hello, I'm Abdulmuiz(Rhyne-devs)</p>
 
-        <p class="sub">Welcome to my portfolio</p>
+        <p class="greet">
+            Hello, I'm Abdulmuiz (Rhyne-devs)
+        </p>
+
+        <p class="sub">
+            Welcome to my portfolio
+        </p>
 
         <div class="loader">
             <span></span>
         </div>
 
-
     </div>
 
-    <a class="skip" href="#main">Skip to content</a>
 
-<header class="topbar">
+    <!-- ===================================
+         SKIP NAVIGATION
+    ==================================== -->
 
-  <a class="brand" href="#bio"> 
-     <img  class="nav-logo" src="images/favicon.png" alt="abdulmuiz logo">
-    Abdulmuiz
-</a>
-  <nav>
-    <a href="#bio">Bio</a>
-    <a href="#projects">Projects</a>
-    <a href="#publications">Publications</a>
-    <a href="#contact">Contact</a>
-  </nav>
-
-</header>
+    <a class="skip" href="#main">
+        Skip to content
+    </a>
 
 
-<main id="main">
+    <!-- ===================================
+         02. HEADER AND NAVIGATION
+    ==================================== -->
 
-    <section id="bio" class="section bio">
+    <header class="topbar">
 
-        <img
-            class="portrait"
-            src="images/profile.png"
-            alt="Portrait of Abdulmuiz"
+        <!-- BRAND -->
+
+        <a class="brand" href="#bio">
+
+            <img
+                class="nav-logo"
+                src="images/favicon.png"
+                alt=""
+            >
+
+            <span>Abdulmuiz</span>
+
+        </a>
+
+
+        <!-- NAVIGATION -->
+
+        <nav aria-label="Main navigation">
+
+
+            <!-- BIO -->
+
+            <a href="#bio">
+
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
+
+                    <circle
+                        cx="12"
+                        cy="8"
+                        r="4"
+                    />
+
+                    <path
+                        d="M4 21v-2a8 8 0 0 1 16 0v2"
+                    />
+
+                </svg>
+
+                <span>Bio</span>
+
+            </a>
+
+
+            <!-- PROJECTS -->
+
+            <a href="#projects">
+
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
+
+                    <rect
+                        x="3"
+                        y="3"
+                        width="7"
+                        height="7"
+                        rx="1"
+                    />
+
+                    <rect
+                        x="14"
+                        y="3"
+                        width="7"
+                        height="7"
+                        rx="1"
+                    />
+
+                    <rect
+                        x="14"
+                        y="14"
+                        width="7"
+                        height="7"
+                        rx="1"
+                    />
+
+                    <rect
+                        x="3"
+                        y="14"
+                        width="7"
+                        height="7"
+                        rx="1"
+                    />
+
+                </svg>
+
+                <span>Projects</span>
+
+            </a>
+
+
+            <!-- PUBLICATIONS -->
+
+            <a href="#publications">
+
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
+
+                    <path
+                        d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"
+                    />
+
+                    <path
+                        d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"
+                    />
+
+                    <path d="M8 7h8"/>
+
+                    <path d="M8 11h6"/>
+
+                </svg>
+
+                <span>Publications</span>
+
+            </a>
+
+
+            <!-- CONTACT -->
+
+            <a href="#contact">
+
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
+
+                    <rect
+                        x="3"
+                        y="5"
+                        width="18"
+                        height="14"
+                        rx="2"
+                    />
+
+                    <path
+                        d="m3 7 9 6 9-6"
+                    />
+
+                </svg>
+
+                <span>Contact</span>
+
+            </a>
+
+
+        </nav>
+
+    </header>
+
+
+    <!-- ===================================
+         MAIN WEBSITE CONTENT
+    ==================================== -->
+
+    <main id="main">
+
+
+        <!-- ===================================
+             03. BIO / HERO SECTION
+        ==================================== -->
+
+        <section id="bio" class="section bio">
+
+
+            <!-- DEVELOPER PORTRAIT -->
+
+            <img
+                class="portrait"
+                src="images/profile.png"
+                alt="Portrait of Abdulmuiz"
+            >
+
+
+            <!-- DEVELOPER INFORMATION -->
+
+            <div>
+
+                <h1>Abdulmuiz</h1>
+
+                <p class="role">
+                    A student Frontend Web Developer
+                </p>
+
+                <p>
+                    I am a student learning frontend web development.
+                    I enjoy creating websites and building useful
+                    applications with code.
+                </p>
+
+                <p>
+                    So far, I have built a weather app, a quiz app
+                    and a to-do app.
+                </p>
+
+                <p class="belief">
+                    I believe good software should be simple to use
+                    and solve real problems.
+                </p>
+
+              
+                <a class="btn" href="#contact">
+
+                    Get in touch
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- ===================================
+             04. PROJECTS SECTION
+        ==================================== -->
+
+        <section id="projects" class="section">
+
+            <h2>Projects.</h2>
+
+
+            <!-- PROJECT FILTERS -->
+
+            <div
+                id="tabs"
+                class="tabs"
+                aria-label="Project categories"
+            >
+
+                <button
+                    type="button"
+                    class="tab active"
+                    data-filter="All"
+                >
+                    All
+                </button>
+
+                <button
+                    type="button"
+                    class="tab"
+                    data-filter="API"
+                >
+                    API
+                </button>
+
+                <button
+                    type="button"
+                    class="tab"
+                    data-filter="Game"
+                >
+                    Game
+                </button>
+
+                <button
+                    type="button"
+                    class="tab"
+                    data-filter="Productivity"
+                >
+                    Productivity
+                </button>
+
+            </div>
+
+
+            <!-- JAVASCRIPT GENERATES PROJECTS HERE -->
+
+            <div
+                id="projectGrid"
+                class="grid"
+            ></div>
+
+
+            <!-- LOAD MORE PROJECTS -->
+
+            <button
+                type="button"
+                id="loadMore"
+                class="btn ghost"
+            >
+                Load more
+            </button>
+
+        </section>
+
+
+        <!-- ===================================
+             05. PUBLICATIONS SECTION
+        ==================================== -->
+
+        <section
+            id="publications"
+            class="section"
         >
 
-        <div>
+            <h2>Publications.</h2>
 
-            <h1>Abdulmuiz</h1>
 
-            <p class="role"> A student Frontend Web Developer</p>
+            <!-- JAVASCRIPT GENERATES ARTICLES HERE -->
 
-            <p>
-                I am a student learning frontend web development.
-                I enjoy creating websites and building useful
-                applications with code.
-            </p>
+            <ul
+                id="noteList"
+                class="notes"
+            ></ul>
 
-            <p>
-                So far, I have built a weather app, a quiz app
-                and a to-do app.
-            </p>
+        </section>
 
-            <p class="belief">
-                I believe good software should be simple to use
-                and solve real problems.
-            </p>
 
-            <p class="building">
-                Currently building: My personal portfolio website.
-            </p>
+        <!-- ===================================
+             06. ARTICLE READER
+        ==================================== -->
 
-            <a class="btn" href="#contact">Get in touch</a>
+        <div
+            id="reader"
+            class="reader hidden"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="readerTitle"
+        >
+
+            <article class="reader-box">
+
+
+                <!-- CLOSE READER -->
+
+                <button
+                    type="button"
+                    id="closeReader"
+                    class="close"
+                    aria-label="Close article"
+                >
+                    &times;
+                </button>
+
+
+                <!-- ARTICLE TITLE -->
+
+                <h3 id="readerTitle"></h3>
+
+
+                <!-- ARTICLE INFORMATION -->
+
+                <p
+                    id="readerMeta"
+                    class="meta"
+                ></p>
+
+
+                <!-- ARTICLE CONTENT -->
+
+                <div id="readerBody"></div>
+
+
+            </article>
 
         </div>
 
-    </section>
 
-</main>
+        <!-- ===================================
+             07. CONTACT SECTION
+        ==================================== -->
 
+        <section id="contact" class="section">
 
-<section id="projects" class="section">
+            <h2>Contact.</h2>
 
-    <h2>Projects.</h2>
-
-    <div id="tabs" class="tabs">
-
-        <button class="tab active" data-filter="All">
-            All
-        </button>
-
-        <button class="tab" data-filter="API">
-            API
-        </button>
-
-        <button class="tab" data-filter="Game">
-            Game
-        </button>
-
-        <button class="tab" data-filter="Productivity">
-            Productivity
-        </button>
-
-    </div>
-
-    <div id="projectGrid" class="grid"></div>
-
-    <button id="loadMore" class="btn ghost">
-        Load more
-    </button>
-
-</section>
+            <p>
+                Want to work together? Or get in touch.
+            </p>
 
 
+            <!-- CONTACT LINKS -->
 
-<!-- Publications section -->
-<section id="publications" class="section">
-
-    <h2>Publications.</h2>
-
-    <ul id="noteList" class="notes"></ul>
-
-</section>
-
-<!-- Reader window -->
-<div id="reader" class="reader hidden"
-     role="dialog"
-     aria-modal="true"
-     aria-labelledby="readerTitle">
-
-    <article class="reader-box">
-
-        <button id="closeReader" class="close"
-                aria-label="Close">&times;</button>
-
-        <h3 id="readerTitle"></h3>
-
-        <p id="readerMeta" class="meta"></p>
-
-        <div id="readerBody"></div>
-
-    </article>
-
-</div>
-
-<section id="contact" class="section">
-
-    <h2>Contact.</h2>
-
-    <p>Want to work together? OR Get in touch.</p>
-
-    <div class="links">
-
-        <a class="btn" href="mailto:YOUR_EMAIL@example.com">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="2" y="4" width="20" height="16" rx="2"/>
-                <path d="m22 7-8.97 5.7a2 2 0 0 1-2.06 0L2 7"/>
-            </svg>
-            Email
-        </a>
-
-        <a class="btn" href="https://github.com/YOUR_USERNAME"
-           target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
-            </svg>
-            GitHub
-        </a>
+            <div class="links">
 
 
-        <a class="btn" href="https://www.linkedin.com/in/YOUR_PROFILE"
-           target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/>
-                <rect x="2" y="9" width="4" height="12"/>
-                <circle cx="4" cy="4" r="2"/>
-            </svg>
-            LinkedIn
-        </a>
+                <!-- EMAIL -->
+
+                <a
+                    class="btn"
+                    href="mailto:YOUR_EMAIL@example.com"
+                >
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+
+                        <rect
+                            x="2"
+                            y="4"
+                            width="20"
+                            height="16"
+                            rx="2"
+                        />
+
+                        <path
+                            d="m22 7-8.97 5.7a2 2 0 0 1-2.06 0L2 7"
+                        />
+
+                    </svg>
+
+                    <span>Email</span>
+
+                </a>
 
 
-<a class="btn"
-   href="https://wa.me/234XXXXXXXXXX?text=Hello%20Abdulmuiz"
-   target="_blank"
-   rel="noopener noreferrer">
+                <!-- GITHUB -->
 
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20l1.5-5.5A8.5 8.5 0 1 1 21 11.5Z"/>
-        <path d="M8 9c.5 3 3 5.5 6 6l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2Z"/>
-    </svg>
+                <a
+                    class="btn"
+                    href="https://github.com/YOUR_USERNAME"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
 
-    WhatsApp
-</a>
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+
+                        <path
+                            d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                        />
+
+                    </svg>
+
+                    <span>GitHub</span>
+
+                </a>
 
 
-    </div>
+                <!-- LINKEDIN -->
 
-    <h3>Latest from GitHub</h3>
+                <a
+                    class="btn"
+                    href="https://www.linkedin.com/in/YOUR_PROFILE"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
 
-    <ul id="repoList" class="repos"></ul>
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
 
-    <p id="repoMsg" class="meta">Loading...</p>
+                        <path
+                            d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"
+                        />
 
-    <p class="meta">
-        GitHub allows about 60 requests per hour for each visitor.
-    </p>
+                        <rect
+                            x="2"
+                            y="9"
+                            width="4"
+                            height="12"
+                        />
 
-</section>
-</main>
+                        <circle
+                            cx="4"
+                            cy="4"
+                            r="2"
+                        />
+
+                    </svg>
+
+                    <span>LinkedIn</span>
+
+                </a>
 
 
-<footer class="footer">
-    <p>&copy; <span id="year"></span> Abdulmuiz(Rhyne-devs).</p>
-</footer>
+                <!-- WHATSAPP -->
 
-<script src="script.js"></script>
+                <a
+                    class="btn"
+                    href="https://wa.me/234XXXXXXXXXX?text=Hello%20Abdulmuiz"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+
+                        <path
+                            d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20l1.5-5.5A8.5 8.5 0 1 1 21 11.5Z"
+                        />
+
+                        <path
+                            d="M8 9c.5 3 3 5.5 6 6l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2Z"
+                        />
+
+                    </svg>
+
+                    <span>WhatsApp</span>
+
+                </a>
+
+
+            </div>
+
+
+            <!-- ===================================
+                 LATEST FROM GITHUB
+            ==================================== -->
+
+            <h3>Latest from GitHub</h3>
+
+            <ul
+                id="repoList"
+                class="repos"
+            ></ul>
+
+            <p
+                id="repoMsg"
+                class="meta"
+            >
+                Loading...
+            </p>
+
+            <p class="meta">
+
+                GitHub allows about 60 requests
+                per hour for each visitor.
+
+            </p>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- ===================================
+         08. FOOTER
+    ==================================== -->
+
+    <footer class="footer">
+
+        <p>
+
+            &copy;
+            <span id="year"></span>
+            Abdulmuiz (Rhyne-devs).
+
+        </p>
+
+    </footer>
+
+
+    <!-- ===================================
+         09. JAVASCRIPT CONNECTION
+    ==================================== -->
+
+    <script src="script.js"></script>
+
+
 </body>
-</html>
 
- 
-</body>
 </html>
