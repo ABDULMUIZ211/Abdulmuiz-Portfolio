@@ -1,27 +1,31 @@
+
 /* =========================================
    STEP 5A: PORTFOLIO CONTENT
 ========================================= */
 
-// Replace these with your actual GitHub details.
 const SITE = "https://abdulmuiz211.github.io/";
 const REPOS = "https://github.com/abdulmuiz211/";
 const GITHUB_USER = "abdulmuiz211";
+
+
+/* PROJECT INFORMATION */
 
 const projects = [
     {
         title: "Weather App",
         description: "Search any city for live weather information.",
         tags: ["API"],
-        live: SITE + "html-weather-app/",
+        live:  "https://html-weather-app-rhyne.vercel.app/",
         github: REPOS + "html-weather-app"
     },
     {
-        title: "Quiz App",
-        description: "Test your knowledge with interactive quizzes.",
-        tags: ["Game"],
-        live: "",
-        github: ""
-    },
+         
+    title: "Quiz App",
+    description: "Test your knowledge with interactive quizzes.",
+    tags: ["Game"],
+    live: "https://quiz-app-rhyne.vercel.app/",
+    github:  ""
+},
     {
         title: "To-Do App",
         description: "Organise your daily tasks and stay productive.",
@@ -30,6 +34,9 @@ const projects = [
         github: ""
     }
 ];
+
+
+/* PUBLICATION INFORMATION */
 
 const notes = [
     {
@@ -57,41 +64,53 @@ const notes = [
 
 const splash = document.getElementById("splash");
 
+const SPLASH_DURATION = 4000;
+const SPLASH_EXIT_DURATION = 600;
+
+
 function closeSplash() {
+
     document.body.classList.remove("splash-on");
 
     try {
         sessionStorage.setItem("seenSplash", "yes");
     } catch (error) {
-        console.warn("Session storage unavailable:", error);
+        console.warn("Session storage unavailable.");
     }
 
-    if (splash) {
-        splash.classList.add("leaving");
+    if (!splash) return;
 
-        setTimeout(() => {
-            splash.remove();
-        }, 600);
-    }
+    splash.classList.add("leaving");
+
+    setTimeout(() => {
+        splash.remove();
+    }, SPLASH_EXIT_DURATION);
 }
 
-if (splash) {
+
+function startSplash() {
+
+    if (!splash) {
+        document.body.classList.remove("splash-on");
+        return;
+    }
+
     let splashSeen = false;
 
     try {
-        splashSeen = sessionStorage.getItem("seenSplash") === "yes";
+        splashSeen =
+            sessionStorage.getItem("seenSplash") === "yes";
     } catch (error) {
-        console.warn("Session storage unavailable:", error);
+        console.warn("Session storage unavailable.");
     }
 
     if (splashSeen) {
         document.body.classList.remove("splash-on");
         splash.remove();
-    } else {
-        setTimeout(closeSplash, 4000);
+        return;
     }
-} else {
-    document.body.classList.remove("splash-on");
+
+    setTimeout(closeSplash, SPLASH_DURATION);
 }
 
 
@@ -108,96 +127,177 @@ const PAGE_SIZE = 2;
 let activeFilter = "All";
 let shown = PAGE_SIZE;
 
+
+/* CHECK PROJECT LINKS */
+
+function validLink(link) {
+
+    if (!link) return false;
+
+    try {
+        const url = new URL(link);
+
+        return url.protocol === "https:" ||
+               url.protocol === "http:";
+
+    } catch (error) {
+        return false;
+    }
+}
+
+
+/* CREATE PROJECT TAGS */
+
 function tagsHtml(tags) {
+
     return tags
         .map(tag => `<span class="tag">${tag}</span>`)
         .join("");
 }
 
+
+/* CREATE LIVE AND GITHUB BUTTONS */
+
+function createProjectLink(label, url) {
+
+    if (!validLink(url)) {
+
+        const placeholder = document.createElement("span");
+
+        placeholder.className = "meta";
+
+        placeholder.textContent = label + " (Coming soon)";
+
+        return placeholder;
+    }
+
+    const link = document.createElement("a");
+
+    link.href = url;
+
+    link.target = "_blank";
+
+    link.rel = "noopener noreferrer";
+
+    link.textContent = label;
+
+    return link;
+}
+
+
+/* CREATE A SINGLE PROJECT CARD */
+
+function createProjectCard(project) {
+
+    const card = document.createElement("article");
+
+    card.className = "card";
+
+    const title = document.createElement("h3");
+
+    title.textContent = project.title;
+
+    const description = document.createElement("p");
+
+    description.textContent = project.description;
+
+    const tags = document.createElement("div");
+
+    tags.innerHTML = tagsHtml(project.tags);
+
+    const links = document.createElement("div");
+
+    links.className = "card-links";
+
+    links.append(
+        createProjectLink("Live", project.live),
+        createProjectLink("GitHub", project.github)
+    );
+
+    card.append(title, description, tags, links);
+
+    return card;
+}
+
+
+/* DISPLAY PROJECTS */
+
 function renderProjects() {
-    if (!projectGrid || !loadMore) {
-        console.warn("Project HTML elements are missing.");
+
+    if (!projectGrid) {
+        console.warn("Project grid is missing.");
         return;
     }
 
     const list = projects.filter(project =>
+
         activeFilter === "All" ||
+
         project.tags.includes(activeFilter)
+
     );
 
     projectGrid.innerHTML = "";
 
     list.slice(0, shown).forEach(project => {
-        const card = document.createElement("article");
 
-        card.className = "card";
-
-        card.innerHTML = `
-            <h3></h3>
-
-            <p></p>
-
-            <div>
-                ${tagsHtml(project.tags)}
-            </div>
-
-            <div class="card-links">
-                ${project.live
-                    ? `<a href="${project.live}"
-                        target="_blank"
-                        rel="noopener noreferrer">
-                        Live
-                    </a>`
-                    : ""}
-
-                ${project.github
-                    ? `<a href="${project.github}"
-                        target="_blank"
-                        rel="noopener noreferrer">
-                        GitHub
-                    </a>`
-                    : ""}
-            </div>
-        `;
-
-        card.querySelector("h3").textContent =
-            project.title;
-
-        card.querySelector("p").textContent =
-            project.description;
+        const card = createProjectCard(project);
 
         projectGrid.appendChild(card);
+
     });
 
-    const hide = shown >= list.length;
 
-    loadMore.classList.toggle("hidden", hide);
+    /* SHOW OR HIDE LOAD MORE */
+
+    if (loadMore) {
+
+        const allShown = shown >= list.length;
+
+        loadMore.classList.toggle("hidden", allShown);
+    }
 }
 
+
+/* PROJECT CATEGORY FILTERS */
+
 if (tabs) {
+
     tabs.addEventListener("click", event => {
+
         const button = event.target.closest(".tab");
 
-        if (!button) return;
+        if (!button || !tabs.contains(button)) return;
 
         activeFilter = button.dataset.filter;
+
         shown = PAGE_SIZE;
 
         tabs.querySelectorAll(".tab").forEach(tab => {
+
             tab.classList.toggle(
                 "active",
                 tab === button
             );
+
         });
 
         renderProjects();
+
     });
 }
 
+
+/* LOAD MORE PROJECTS */
+
 if (loadMore) {
+
     loadMore.addEventListener("click", () => {
+
         shown += PAGE_SIZE;
+
         renderProjects();
+
     });
 }
 
@@ -213,7 +313,13 @@ const readerMeta = document.getElementById("readerMeta");
 const readerBody = document.getElementById("readerBody");
 const closeReader = document.getElementById("closeReader");
 
+let lastNoteButton = null;
+
+
+/* CALCULATE READING TIME */
+
 function readingTime(note) {
+
     const words = note.body
         .join(" ")
         .trim()
@@ -224,7 +330,17 @@ function readingTime(note) {
     return Math.max(1, Math.ceil(words / 200));
 }
 
+
+/* FORMAT PUBLICATION DATE */
+
 function formatDate(iso) {
+
+    const date = new Date(iso);
+
+    if (Number.isNaN(date.getTime())) {
+        return "Date unavailable";
+    }
+
     const options = {
         month: "short",
         day: "numeric",
@@ -232,20 +348,24 @@ function formatDate(iso) {
         timeZone: "UTC"
     };
 
-    return new Date(iso)
-        .toLocaleDateString("en-US", options);
+    return date.toLocaleDateString("en-US", options);
 }
+
+
+/* CREATE PUBLICATION INFORMATION */
 
 function metaText(note) {
+
     const minutes = readingTime(note);
 
-    return formatDate(note.date) +
-        " | " +
-        minutes +
-        " min read";
+    return `${formatDate(note.date)} | ${minutes} min read`;
 }
 
+
+/* DISPLAY PUBLICATIONS */
+
 function renderNotes() {
+
     if (!noteList) {
         console.warn("Publication list is missing.");
         return;
@@ -254,30 +374,43 @@ function renderNotes() {
     noteList.innerHTML = "";
 
     notes.forEach((note, index) => {
+
         const li = document.createElement("li");
 
-        li.innerHTML = `
-            <button class="note-btn"
-                data-index="${index}">
+        const button = document.createElement("button");
 
-                <span class="note-title"></span>
+        button.className = "note-btn";
 
-                <span class="note-meta"></span>
+        button.type = "button";
 
-            </button>
-        `;
+        button.dataset.index = index;
 
-        li.querySelector(".note-title").textContent =
-            note.title;
+        const title = document.createElement("span");
 
-        li.querySelector(".note-meta").textContent =
-            metaText(note);
+        title.className = "note-title";
+
+        title.textContent = note.title;
+
+        const meta = document.createElement("span");
+
+        meta.className = "note-meta";
+
+        meta.textContent = metaText(note);
+
+        button.append(title, meta);
+
+        li.appendChild(button);
 
         noteList.appendChild(li);
+
     });
 }
 
+
+/* OPEN PUBLICATION */
+
 function openNote(index) {
+
     if (
         !reader ||
         !readerTitle ||
@@ -300,11 +433,13 @@ function openNote(index) {
     readerBody.innerHTML = "";
 
     note.body.forEach(paragraph => {
+
         const p = document.createElement("p");
 
         p.textContent = paragraph;
 
         readerBody.appendChild(p);
+
     });
 
     reader.classList.remove("hidden");
@@ -314,40 +449,75 @@ function openNote(index) {
     closeReader.focus();
 }
 
+
+/* CLOSE PUBLICATION */
+
 function closeNote() {
-    if (!reader) return;
+
+    if (!reader ||
+        reader.classList.contains("hidden")) {
+        return;
+    }
 
     reader.classList.add("hidden");
 
     document.body.classList.remove("reading");
+
+    if (lastNoteButton) {
+
+        lastNoteButton.focus();
+
+        lastNoteButton = null;
+    }
 }
 
+
+/* PUBLICATION EVENTS */
+
 if (noteList) {
+
     noteList.addEventListener("click", event => {
+
         const button = event.target.closest(".note-btn");
 
         if (!button) return;
 
+        lastNoteButton = button;
+
         openNote(Number(button.dataset.index));
+
     });
 }
 
 if (closeReader) {
+
     closeReader.addEventListener("click", closeNote);
+
 }
 
+
+/* CLOSE WHEN CLICKING OUTSIDE ARTICLE */
+
 if (reader) {
+
     reader.addEventListener("click", event => {
+
         if (event.target === reader) {
             closeNote();
         }
+
     });
 }
 
+
+/* CLOSE WITH ESCAPE KEY */
+
 document.addEventListener("keydown", event => {
+
     if (event.key === "Escape") {
         closeNote();
     }
+
 });
 
 
@@ -358,7 +528,13 @@ document.addEventListener("keydown", event => {
 const repoList = document.getElementById("repoList");
 const repoMsg = document.getElementById("repoMsg");
 
+const REPO_LIMIT = 5;
+
+
+/* LOAD LATEST GITHUB REPOSITORIES */
+
 async function loadRepos() {
+
     if (!repoList || !repoMsg) {
         console.warn("GitHub section elements are missing.");
         return;
@@ -367,24 +543,33 @@ async function loadRepos() {
     const url =
         "https://api.github.com/users/" +
         GITHUB_USER +
-        "/repos?sort=updated&per_page=5";
+        "/repos?sort=updated&per_page=" +
+        REPO_LIMIT;
 
     repoList.innerHTML = "";
 
-    repoMsg.textContent = "Loading...";
+    repoMsg.textContent = "Loading GitHub projects...";
 
     try {
+
         const response = await fetch(url);
 
         if (!response.ok) {
-            throw new Error(
-                "GitHub " + response.status
-            );
+
+            throw new Error("GitHub " + response.status);
+
         }
 
         const repos = await response.json();
 
+        if (!Array.isArray(repos)) {
+
+            throw new Error("Invalid GitHub response");
+
+        }
+
         if (repos.length === 0) {
+
             repoMsg.textContent =
                 "No public projects yet.";
 
@@ -394,6 +579,7 @@ async function loadRepos() {
         repoMsg.textContent = "";
 
         repos.forEach(repo => {
+
             const li = document.createElement("li");
 
             const link = document.createElement("a");
@@ -410,19 +596,21 @@ async function loadRepos() {
 
             date.className = "meta";
 
-            date.textContent =
-                formatDate(repo.updated_at);
+            date.textContent = formatDate(repo.updated_at);
 
             li.append(link, date);
 
             repoList.appendChild(li);
+
         });
 
     } catch (error) {
+
         console.error("GitHub error:", error);
 
         repoMsg.textContent =
-            "Could not reach GitHub.";
+            "Could not load GitHub projects right now.";
+
     }
 }
 
@@ -433,14 +621,37 @@ async function loadRepos() {
 
 const year = document.getElementById("year");
 
-if (year) {
-    year.textContent = new Date().getFullYear();
-} else {
-    console.warn("Footer year element is missing.");
+
+/* AUTOMATIC COPYRIGHT YEAR */
+
+function updateYear() {
+
+    if (year) {
+
+        year.textContent = new Date().getFullYear();
+
+    } else {
+
+        console.warn("Footer year element is missing.");
+
+    }
 }
 
-renderProjects();
 
-renderNotes();
+/* START PORTFOLIO */
 
-loadRepos();
+function startPortfolio() {
+
+    startSplash();
+
+    renderProjects();
+
+    renderNotes();
+
+    loadRepos();
+
+    updateYear();
+}
+
+
+startPortfolio();
