@@ -655,3 +655,72 @@ function startPortfolio() {
 
 
 startPortfolio();
+
+
+/* =========================
+   HAMBURGER MENU
+========================= */
+
+const hamburger = document.getElementById("hamburger");
+
+const mainNav = document.getElementById("main-nav");
+
+
+/* Open and close menu */
+
+hamburger.addEventListener("click", function () {
+
+    hamburger.classList.toggle("active");
+
+    mainNav.classList.toggle("active");
+
+    const isOpen = hamburger.classList.contains("active");
+
+    hamburger.setAttribute("aria-expanded", isOpen);
+
+    hamburger.setAttribute(
+        "aria-label",
+        isOpen ? "Close menu" : "Open menu"
+    );
+
+});
+
+
+/* Close menu when clicking a link */
+
+const navLinks = mainNav.querySelectorAll("a");
+
+navLinks.forEach(function (link) {
+
+    link.addEventListener("click", function () {
+
+        hamburger.classList.remove("active");
+
+        mainNav.classList.remove("active");
+
+        hamburger.setAttribute("aria-expanded", "false");
+
+        hamburger.setAttribute("aria-label", "Open menu");
+
+    });
+
+});
+
+
+/* Close menu when pressing Escape */
+
+document.addEventListener("keydown", function (event) {
+
+    if (event.key === "Escape") {
+
+        hamburger.classList.remove("active");
+
+        mainNav.classList.remove("active");
+
+        hamburger.setAttribute("aria-expanded", "false");
+
+        hamburger.setAttribute("aria-label", "Open menu");
+
+    }
+
+});
